@@ -1,30 +1,52 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { PROFILE_INFO } from '../data/portfolioData';
-import { generateContributionGrid, type ContributionDay } from '../utils/portfolioLogic';
+import {
+  generateContributionGrid,
+  type ContributionDay,
+  type ContributionSummary,
+} from '../utils/portfolioLogic';
 import { VIEWPORT_ONCE_SOME } from './MotionPrimitives';
 
 export function GithubHeatmap() {
   const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setIsMounted(true);
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
-
-  const summary = useMemo(() => {
-    if (!isMounted) return null;
-    return generateContributionGrid(new Date('2026-11-30T12:00:00Z'), 20261130);
-  }, [isMounted]);
+  const [summary, setSummary] = useState<ContributionSummary | null>(null);
   const [hoveredDay, setHoveredDay] = useState<{
     day: ContributionDay;
     x: number;
     y: number;
   } | null>(null);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      setIsMounted(true);
+    });
+
+    const controller = new AbortController();
+    fetch('/api/github', { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch GitHub contributions');
+        return res.json() as Promise<ContributionSummary>;
+      })
+      .then((data) => {
+        if (data && Array.isArray(data.weeks) && data.weeks.length > 0) {
+          setSummary(data);
+        } else {
+          setSummary(generateContributionGrid(new Date('2026-11-30T12:00:00Z'), 20261130));
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        setSummary(generateContributionGrid(new Date('2026-11-30T12:00:00Z'), 20261130));
+      });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      controller.abort();
+    };
+  }, []);
 
   const getCellColorClass = (level: ContributionDay['level']) => {
     switch (level) {
@@ -41,6 +63,8 @@ export function GithubHeatmap() {
     }
   };
 
+  const weekCount = summary?.weeks.length ?? 52;
+
   return (
     <div aria-label="GitHub Contributions Heatmap" className="editorial-card p-6 sm:p-7 relative">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -49,7 +73,15 @@ export function GithubHeatmap() {
             GitHub Contributions
           </h3>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-            {PROFILE_INFO.handle} &middot; 52 weeks activity
+            <a
+              href={PROFILE_INFO.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-medium text-slate-700 hover:text-emerald-700 hover:underline underline-offset-2 dark:text-zinc-300 dark:hover:text-emerald-400 transition-colors"
+            >
+              {PROFILE_INFO.handle}
+            </a>{' '}
+            &middot; 52 weeks activity
           </p>
         </div>
 
@@ -105,7 +137,7 @@ export function GithubHeatmap() {
               {summary.monthMarkers.map((marker) => (
                 <span
                   key={`${marker.label}-${marker.weekIndex}`}
-                  style={{ left: `calc(32px + ${(marker.weekIndex / 52) * 100}% * 0.96)` }}
+                  style={{ left: `calc(32px + ${(marker.weekIndex / weekCount) * 100}% * 0.96)` }}
                   className="absolute"
                 >
                   {marker.label}
@@ -128,7 +160,7 @@ export function GithubHeatmap() {
                 role="grid"
                 aria-label="52-week commit activity grid"
                 className="grid flex-1 gap-1"
-                style={{ gridTemplateColumns: 'repeat(52, minmax(0, 1fr))' }}
+                style={{ gridTemplateColumns: `repeat(${weekCount}, minmax(0, 1fr))` }}
                 onMouseLeave={() => setHoveredDay(null)}
               >
                 {summary.weeks.map((week, wIdx) => (

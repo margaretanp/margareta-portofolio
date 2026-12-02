@@ -2,15 +2,11 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
 import { AnimatedHairline, BlurReveal, FRAMER_SPRING } from './MotionPrimitives';
 
-interface FooterProps {
-  onCopyWhatsapp: () => void;
-}
-
-export function Footer({ onCopyWhatsapp }: FooterProps) {
+export function Footer() {
   const footerRef = useRef<HTMLElement | null>(null);
 
   const { scrollYProgress } = useScroll({
@@ -65,11 +61,6 @@ export function Footer({ onCopyWhatsapp }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#cv-deck" className="hover:text-[#111111] dark:hover:text-white transition-colors">
-                  CV
-                </a>
-              </li>
-              <li>
                 <a href="#contact" className="hover:text-[#111111] dark:hover:text-white transition-colors">
                   Contact
                 </a>
@@ -89,8 +80,8 @@ export function Footer({ onCopyWhatsapp }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#111111] dark:hover:text-white transition-colors"
                 >
-                  <span>Google Drive CV</span>
-                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  <span>Resume / CV</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-65" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -124,13 +115,15 @@ export function Footer({ onCopyWhatsapp }: FooterProps) {
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={onCopyWhatsapp}
-                  className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors text-left"
+                <a
+                  href={PROFILE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
                 >
-                  WhatsApp ({PROFILE_INFO.whatsappDisplay})
-                </button>
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-65" aria-hidden="true" />
+                </a>
               </li>
             </ul>
           </div>
@@ -158,7 +151,7 @@ export function Footer({ onCopyWhatsapp }: FooterProps) {
                   block: 'start',
                 });
               }}
-              className="block w-full whitespace-nowrap text-center font-extrabold uppercase tracking-[-0.055em] leading-[0.88] text-[#111111] dark:text-[#FAFAFA] select-none text-[clamp(2.25rem,10.2vw,8.2rem)] transition-[opacity,letter-spacing] duration-300 ease-out hover:opacity-70 hover:tracking-[-0.025em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F6F2] dark:focus-visible:ring-offset-[#0A0A0B] rounded-xl cursor-pointer"
+              className="block w-full whitespace-nowrap text-center font-extrabold uppercase tracking-[-0.055em] leading-[0.88] text-[#111111] dark:text-[#FAFAFA] select-none text-[clamp(2.25rem,10.2vw,8.2rem)] transition-[opacity,letter-spacing,transform] duration-300 ease-out hover:-translate-y-1 hover:opacity-70 hover:tracking-[-0.025em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F6F2] dark:focus-visible:ring-offset-[#0A0A0B] rounded-xl cursor-pointer"
             >
               LET&apos;S CONNECT
             </a>

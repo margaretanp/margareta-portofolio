@@ -202,7 +202,7 @@ export function RainbowFluidCanvas({ isDarkMode }: RainbowFluidCanvasProps) {
         }
 
         const easeLife = p.life * p.life;
-        const peakAlpha = dark ? easeLife * 0.18 : easeLife * 0.42;
+        const peakAlpha = dark ? easeLife * 0.13 : easeLife * 0.3;
         const midAlpha = peakAlpha * 0.48;
         const { r, g, b } = p.color;
 

@@ -1,8 +1,8 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ExternalLink, Eye } from 'lucide-react';
-import { PROFILE_INFO } from '../data/portfolioData';
+import { ArrowUpRight, Award, Eye } from 'lucide-react';
+import { CERTIFICATIONS, PROFILE_INFO } from '../data/portfolioData';
 import { GithubHeatmap } from './GithubHeatmap';
 import { BlurReveal, FRAMER_SPRING, VIEWPORT_ONCE_SOME } from './MotionPrimitives';
 
@@ -103,6 +103,28 @@ export function CvDeckSection({ onPreviewCv }: CvDeckSectionProps) {
                 </div>
               </div>
 
+              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] space-y-1.5">
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-neutral-400 dark:text-zinc-500">
+                  Verified Certification
+                </div>
+                {CERTIFICATIONS.map((cert) => (
+                  <div
+                    key={cert.id}
+                    className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-medium text-neutral-800 dark:text-zinc-200">
+                      <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                      <span>
+                        {cert.title} &mdash; {cert.issuer}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[11px] text-neutral-500 dark:text-zinc-400 tabular-nums">
+                      ID: {cert.credentialId}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
               <div className="pt-1 text-[11px] font-mono text-neutral-400 dark:text-zinc-500">
                 Experience &middot; Case Studies &middot; Education &middot; Certifications
               </div>
@@ -146,8 +168,8 @@ export function CvDeckSection({ onPreviewCv }: CvDeckSectionProps) {
                 <path d="M8.5 3.5L15 14.8H22" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M2 14.8H15L11.5 20.5" stroke="currentColor" strokeWidth="1.8" />
               </svg>
-              <span>Open on Google Drive ↗</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+              <span>Open on Google Drive</span>
+              <ArrowUpRight className="h-4 w-4 opacity-80" aria-hidden="true" />
             </motion.a>
           </div>
         </motion.div>

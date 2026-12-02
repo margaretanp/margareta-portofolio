@@ -2,18 +2,16 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { Check, Copy, Mail, MessageCircle, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from 'lucide-react';
 import { COLLABORATION_SCOPES, PROFILE_INFO } from '../data/portfolioData';
 import { buildContactActionPayload, type ContactChannel } from '../utils/portfolioLogic';
 import { BlurReveal, FRAMER_SPRING } from './MotionPrimitives';
 
 interface LetsWorkTogetherSectionProps {
-  onCopyWhatsapp: () => void;
   onNotify: (message: string) => void;
 }
 
 export function LetsWorkTogetherSection({
-  onCopyWhatsapp,
   onNotify,
 }: LetsWorkTogetherSectionProps) {
   const [selectedScopes, setSelectedScopes] = useState<string[]>(['Full-Stack Web']);
@@ -87,7 +85,7 @@ export function LetsWorkTogetherSection({
     <section
       id="contact"
       aria-label="Let's talk contact section"
-      className="scroll-mt-24 border-t border-black/[0.08] dark:border-white/[0.08] pt-16 sm:pt-20"
+      className="scroll-mt-28 border-t border-black/[0.08] dark:border-white/[0.08] pt-16 sm:pt-20"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Majd-modeled "Let's talk." intro + direct quick-copy links */}
@@ -102,8 +100,8 @@ export function LetsWorkTogetherSection({
           </div>
 
           <p className="text-base leading-relaxed text-neutral-600 dark:text-zinc-400 max-w-md">
-            Have a project, internship, or collaboration in mind? Pick what you need, fill out the
-            brief, and send it straight to my WhatsApp or Email.
+            Have a project, role, or collaboration in mind? Pick a topic, share a quick brief, and
+            send it straight to my WhatsApp or Email.
           </p>
 
           {/* Direct Email & WhatsApp quick-copy links */}
@@ -131,24 +129,25 @@ export function LetsWorkTogetherSection({
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3 pt-1">
               <div className="min-w-0">
                 <div className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-neutral-400 dark:text-zinc-500">
                   WhatsApp
                 </div>
-                <span className="font-mono text-sm font-semibold text-[#111111] dark:text-[#FAFAFA] tabular-nums">
-                  {PROFILE_INFO.whatsappDisplay}
-                </span>
+                <p className="text-xs text-neutral-600 dark:text-zinc-400 mt-0.5">
+                  Direct chat for quick inquiries
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={onCopyWhatsapp}
-                aria-label="Copy WhatsApp number from contact section"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-black/[0.08] bg-white/80 px-3 text-xs font-medium text-neutral-600 hover:border-emerald-600/40 hover:text-emerald-700 dark:border-white/[0.1] dark:bg-zinc-900/75 dark:text-zinc-300 dark:hover:text-emerald-400 transition-colors shrink-0"
+              <a
+                href={PROFILE_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-500/[0.08] px-4 text-xs font-semibold text-emerald-700 hover:border-emerald-600/50 hover:bg-emerald-500/[0.14] dark:border-emerald-400/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:border-emerald-400/50 transition-colors whitespace-nowrap shrink-0"
               >
-                <Copy className="h-3 w-3" aria-hidden="true" />
-                <span>Copy</span>
-              </button>
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Chat on WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </BlurReveal>
@@ -224,13 +223,13 @@ export function LetsWorkTogetherSection({
               </div>
             </div>
 
-            {/* Your Project Textarea */}
+            {/* Message / Brief Textarea */}
             <div>
               <label
                 htmlFor="contact-message"
                 className="block font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-500 dark:text-zinc-400 mb-1.5"
               >
-                Your Project
+                Message / Brief
               </label>
               <textarea
                 ref={messageTextareaRef}

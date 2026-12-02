@@ -16,7 +16,6 @@ import { RainbowFluidCanvas } from '../components/RainbowFluidCanvas';
 import { ServicesSection } from '../components/ServicesSection';
 import { Toast } from '../components/Toast';
 import { WorkAndStackSection } from '../components/WorkAndStackSection';
-import { PROFILE_INFO } from '../data/portfolioData';
 import type { ProjectItem } from '../utils/portfolioLogic';
 
 export default function Home() {
@@ -42,27 +41,6 @@ export default function Home() {
     }, 3000);
   }, []);
 
-  const handleCopyWhatsapp = useCallback(() => {
-    const text = PROFILE_INFO.whatsappDisplay;
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).catch(() => {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-        } catch {
-          // Ignore clipboard fallback errors
-        }
-        document.body.removeChild(textarea);
-      });
-    }
-    showToast('Nomor WhatsApp tersalin!');
-  }, [showToast]);
-
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -85,22 +63,16 @@ export default function Home() {
           />
 
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 pb-8 space-y-20 sm:space-y-24">
-            <HeroSection
-              onCopyWhatsapp={handleCopyWhatsapp}
-              onNotify={showToast}
-            />
+            <HeroSection onNotify={showToast} />
             <ExperienceSection />
             <ServicesSection />
             <WorkAndStackSection onSelectProject={setSelectedProject} />
             <CvDeckSection onPreviewCv={() => setIsCvPreviewOpen(true)} />
             <PersonalCorner />
-            <LetsWorkTogetherSection
-              onCopyWhatsapp={handleCopyWhatsapp}
-              onNotify={showToast}
-            />
+            <LetsWorkTogetherSection onNotify={showToast} />
           </main>
 
-          <Footer onCopyWhatsapp={handleCopyWhatsapp} />
+          <Footer />
         </div>
 
         <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />

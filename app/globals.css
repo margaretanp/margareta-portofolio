@@ -13,6 +13,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html.dark {
   --background: #0a0a0b;
   --foreground: #fafafa;
@@ -27,4 +31,12 @@ body {
 html.dark body {
   background: #0a0a0b;
   color: #fafafa;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

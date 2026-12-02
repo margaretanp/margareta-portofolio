@@ -1,10 +1,12 @@
-export type ProjectCategory = 'All' | 'Backend' | 'Frontend' | 'Data';
+export type ProjectCategory = 'All' | 'Backend' | 'Frontend' | 'Data' | 'QA';
 export type ContactChannel = 'whatsapp' | 'email';
 
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
+  featured?: boolean;
+  githubUrl?: string;
   categories: Exclude<ProjectCategory, 'All'>[];
   badges: string[];
   stack: string[];
@@ -199,6 +201,21 @@ export function filterProjectsByCategory(
 ): ProjectItem[] {
   if (category === 'All') return projects;
   return projects.filter((project) => project.categories.includes(category));
+}
+
+export function getVisibleProjects(
+  projects: ProjectItem[],
+  activeFilter: ProjectCategory,
+  showAll: boolean
+): ProjectItem[] {
+  if (activeFilter !== 'All') {
+    return filterProjectsByCategory(projects, activeFilter);
+  }
+  if (showAll) {
+    return projects;
+  }
+  const featured = projects.filter((project) => project.featured);
+  return featured.length > 0 ? featured : projects.slice(0, 4);
 }
 
 export function formatFileSize(bytes: number): string {

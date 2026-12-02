@@ -4,6 +4,7 @@ import {
   generateContributionGrid,
   getContributionLevel,
   filterProjectsByCategory,
+  getVisibleProjects,
   formatFileSize,
   isAcceptedPortfolioFile,
   resolveDocumentKind,
@@ -85,6 +86,43 @@ test('filterProjectsByCategory returns expected subsets for All, Backend, Fronte
   assert.equal(filterProjectsByCategory(sampleProjects, 'Backend').length, 2);
   assert.equal(filterProjectsByCategory(sampleProjects, 'Frontend').length, 1);
   assert.equal(filterProjectsByCategory(sampleProjects, 'Data').length, 2);
+});
+
+test('getVisibleProjects returns 4 featured on initial load, all 8 when showAll is true, and filters across all 8', () => {
+  const makeItem = (id: string, featured: boolean, categories: ProjectItem['categories']): ProjectItem => ({
+    id,
+    title: id,
+    subtitle: id,
+    featured,
+    categories,
+    badges: categories,
+    stack: [],
+    summary: '',
+    architectureLine: '',
+    reliabilityLine: '',
+    year: '2026',
+    role: 'Engineer',
+    metrics: [],
+    caseStudy: { problem: '', architecture: [], reliabilityQa: [], outcome: '' },
+  });
+
+  const allEight: ProjectItem[] = [
+    makeItem('1', true, ['Backend', 'Frontend', 'Data']),
+    makeItem('2', true, ['Backend', 'Frontend']),
+    makeItem('3', true, ['Backend']),
+    makeItem('4', true, ['Data', 'QA']),
+    makeItem('5', false, ['Backend']),
+    makeItem('6', false, ['Backend', 'Data']),
+    makeItem('7', false, ['Frontend', 'QA']),
+    makeItem('8', false, ['Data', 'Backend']),
+  ];
+
+  assert.equal(getVisibleProjects(allEight, 'All', false).length, 4);
+  assert.equal(getVisibleProjects(allEight, 'All', true).length, 8);
+  assert.equal(getVisibleProjects(allEight, 'Backend', false).length, 6);
+  assert.equal(getVisibleProjects(allEight, 'Frontend', false).length, 3);
+  assert.equal(getVisibleProjects(allEight, 'Data', false).length, 4);
+  assert.equal(getVisibleProjects(allEight, 'QA', false).length, 2);
 });
 
 test('file validation and formatting handle accepted and rejected uploads', () => {

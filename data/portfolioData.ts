@@ -1,33 +1,51 @@
 import type { ProjectItem, PortfolioDocument } from '../utils/portfolioLogic';
 
-export const PROFILE_PHOTO_DEFAULT = '/src/assets/images/profile_marga_reta_1796097685588.jpg';
+export const PROFILE_PHOTO_DEFAULT = '/images/profile_marga_reta_1796097685588.jpg';
 
 export const PROFILE_INFO = {
   brandMark: 'Reta.',
   wordmark: 'MARGARETA',
   name: 'Marga Reta Novia Putri',
-  handle: '@margareta',
+  handle: '@margaretanp',
   metaLeft: 'SOFTWARE & DATA ENGINEER',
   metaCenter: '©2026',
   metaRight: '/CREATING SINCE 2023',
-  availability: 'Available for Work',
   intro:
     "I'm Marga Reta, a Software & Data Engineer based in Malang, Indonesia. I build reliable backend architectures, full-stack Laravel & Vue web applications, and data forecasting pipelines.",
   heroRightSummary:
-    'Focused on transactional integrity, maintainable API design, structured UAT validation, and calm interfaces built for real-world operations.',
+    'Focused on clean API design, data integrity, thorough QA testing, and intuitive interfaces built for real-world operations.',
   statement:
     'From idea to production. Clean, scalable digital systems built to automate workflows, stay reliable under pressure, and perform in real-world use.',
   footerTagline: 'Building Systems with Clarity.',
-  whatsappDisplay: '+62 812-3456-7890',
-  whatsappDigits: '6281234567890',
-  email: 'margareta@example.com',
-  cvUrl: 'https://drive.google.com',
+  // WhatsApp target URL (nomor tidak ditampilkan terbuka sebagai teks di UI demi privasi)
+  whatsappDigits: '6289529518500',
+  whatsappUrl: 'https://wa.me/6289529518500',
+  email: 'margaretanp1911@gmail.com',
+  cvUrl: 'https://drive.google.com/file/d/1V4-UBqwi3Sg_AHZIX3r0cv4m3DxwfA5_/view?usp=sharing',
   links: {
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com',
+    github: 'https://github.com/margaretanp',
+    linkedin: 'https://www.linkedin.com/in/margareta-novia-putri/',
     instagram: 'https://instagram.com',
   },
 };
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  credentialId: string;
+  year: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'dts-associate-data-scientist',
+    title: 'Associate Data Scientist',
+    issuer: 'Digital Talent Scholarship (Komdigi)',
+    credentialId: '193106171160-30',
+    year: '2025',
+  },
+];
 
 export interface ExperienceItem {
   id: string;
@@ -44,7 +62,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: 'netwerk-intern',
     role: 'Software Developer Intern (Backend, Full-Stack & QA)',
     company: 'PT Digital Netwerk Venture Indonesia',
-    period: 'Aug 2026 – Present',
+    period: 'Aug 2026 – Dec 2026',
     location: 'Malang, Indonesia',
     highlights: [
       'Architected internal operational modules using Laravel 11 & Vue 3, including Kanban project pipelines, quotation approval flows, and role-based audit logging.',
@@ -89,26 +107,29 @@ export const COLLABORATION_SCOPES: string[] = [
   'Full-Stack Web',
   'Data & Forecasting',
   'QA & Testing',
-  'Internship / Freelance',
+  'Full-Time / Internship',
+  'General Inquiry',
 ];
 
-export const ENGINEERING_PROJECTS: ProjectItem[] = [
+export const PROJECTS: ProjectItem[] = [
   {
     id: 'sweetbrew',
-    title: 'SweetBrew — Inventory & Demand Forecasting',
+    title: 'SweetBrew: Inventory & Demand Forecasting System',
     subtitle: 'Single Exponential Smoothing (SES) demand modeling & transactional stock locking',
-    categories: ['Data', 'Backend', 'Frontend'],
-    badges: ['Data', 'Full-Stack'],
-    stack: ['Laravel 11', 'Vue 3', 'MySQL'],
+    featured: true,
+    githubUrl: 'https://github.com/margaretanp/inventory-forecasting-app',
+    categories: ['Backend', 'Frontend', 'Data'],
+    badges: ['Backend', 'Frontend', 'Data'],
+    stack: ['Laravel 11', 'Vue 3', 'Tailwind CSS', 'MySQL', 'SES Forecasting'],
     summary:
       'Single Exponential Smoothing (SES) demand forecasting, dynamic safety stock & reorder point calculation, transactional DB stock locking to prevent negative stock, and a 3-column Kanban restock pipeline.',
     architectureLine: 'Laravel 11 SES engine + MySQL row-level locking + Vue 3 Kanban',
     reliabilityLine: 'Zero negative stock under concurrent checkout bursts',
     year: '2026',
-    role: 'Full-Stack & Data Engineer',
+    role: 'Full-Stack Developer',
     ndaProtected: false,
     confidentialityTag: 'Thesis Project',
-    coverImage: '/src/assets/images/project_sweetbrew_cover_1796101446977.jpg',
+    coverImage: '/images/project_sweetbrew_cover_1796101446977.jpg',
     metrics: [
       { label: 'Stockout Reduction', value: '-42%' },
       { label: 'Concurrency Safety', value: '0 Negative Rows' },
@@ -121,7 +142,7 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
         'Laravel 11 forecasting service executing Single Exponential Smoothing (SES) across rolling SKU demand windows.',
         'Dynamic Safety Stock and Reorder Point (ROP) formulas recalculating restock thresholds automatically when vendor lead times shift.',
         'Pessimistic MySQL row-level locking (SELECT ... FOR UPDATE inside DB::transaction) eliminating negative stock race conditions.',
-        'Vue 3 Composition API operational dashboard featuring a 3-column Kanban restock pipeline (Draft → Ordered → Received).',
+        'Vue 3 & Tailwind CSS operational dashboard featuring a 3-column Kanban restock pipeline (Draft → Ordered → Received).',
       ],
       reliabilityQa: [
         'Automated concurrency stress tests simulating parallel order deductions to verify atomic transactional rollback.',
@@ -133,21 +154,22 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'console-netwerk-v2',
-    title: 'Console-Netwerk-V2 — Project & Operations Suite',
+    id: 'console-netwerk',
+    title: 'Console-Netwerk-V2: Internal Operations & CRM',
     subtitle: '5-stage Kanban pipeline, inline legal/project attachment vault & audit logs',
-    categories: ['Frontend', 'Backend'],
-    badges: ['Full-Stack', 'Frontend'],
-    stack: ['Laravel', 'Vue 3'],
+    featured: true,
+    categories: ['Backend', 'Frontend'],
+    badges: ['Backend', 'Frontend'],
+    stack: ['Laravel 11', 'Vue.js', 'REST API', 'MySQL'],
     summary:
       '5-stage drag-and-drop Kanban pipeline board, legal/project attachment management with inline PDF/image preview, quotation approval workflows, and audit logs.',
-    architectureLine: 'Vue 3 drag-and-drop Kanban + inline attachment modal + observers',
+    architectureLine: 'Vue.js drag-and-drop Kanban + inline attachment modal + observers',
     reliabilityLine: 'Role-gated approvals with immutable diff audit logging',
     year: '2026',
-    role: 'Full-Stack Web Developer',
+    role: 'Software Developer Intern',
     ndaProtected: true,
     confidentialityTag: 'NDA Protected • Architecture View',
-    coverImage: '/src/assets/images/project_netwerk_cover_1796101448235.jpg',
+    coverImage: '/images/project_netwerk_cover_1796101448235.jpg',
     metrics: [
       { label: 'Delivery Stages', value: '5-Stage Kanban' },
       { label: 'Document Vault', value: 'Inline PDF & Image' },
@@ -157,10 +179,10 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
       problem:
         'Delivery teams and operations managers tracked project deliverables, legal attachments, and client quotations across scattered chat threads and folders, causing version drift and slow approvals.',
       architecture: [
-        'Vue 3 5-stage drag-and-drop Kanban pipeline board with optimistic UI transitions and server-validated stage rules.',
+        'Vue.js 5-stage drag-and-drop Kanban pipeline board with optimistic UI transitions and server-validated stage rules.',
         'Centralized legal/project document manager featuring inline PDF and image modal previews with signed download links.',
-        'Quotation approval workflow computing line items, tax snapshots, and multi-step sign-offs.',
-        'Laravel model observers capturing immutable actor, timestamp, and field-level diff audit logs.',
+        'REST API quotation approval workflow computing line items, tax snapshots, and multi-step sign-offs backed by MySQL.',
+        'Laravel 11 model observers capturing immutable actor, timestamp, and field-level diff audit logs.',
       ],
       reliabilityQa: [
         'Role-based permission matrix testing verifying approval transitions and confidential attachment visibility.',
@@ -173,33 +195,34 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'bale-banjar',
-    title: 'Bale Banjar — Automated Billing & Dues Engine',
-    subtitle: 'Payment gateway webhooks, duplicate-safe broadcasts & Artisan cron reminders',
+    title: 'Bale Banjar: Neighborhood Billing & Payment System',
+    subtitle: 'Payment gateway webhooks, duplicate-safe broadcasts & Laravel Scheduler reminders',
+    featured: true,
     categories: ['Backend'],
     badges: ['Backend'],
-    stack: ['Laravel', 'Webhooks', 'Cron'],
+    stack: ['Laravel', 'Payment Webhook', 'Laravel Scheduler', 'MySQL'],
     summary:
-      'Payment gateway integration, real-time webhook verification, duplicate-safe mass billing broadcasts, and automated Artisan cron payment reminders.',
-    architectureLine: 'Payment gateway service + HMAC webhooks + queued Artisan crons',
+      'Payment gateway integration, real-time webhook verification, duplicate-safe mass billing broadcasts, and automated Laravel Scheduler payment reminders.',
+    architectureLine: 'Payment gateway service + HMAC webhooks + Laravel Scheduler',
     reliabilityLine: 'Idempotent ledger updates with zero duplicate broadcasts',
-    year: '2025',
-    role: 'Backend Engineer',
+    year: '2026',
+    role: 'Backend Developer',
     ndaProtected: true,
     confidentialityTag: 'NDA Protected • Architecture View',
-    coverImage: '/src/assets/images/project_balebanjar_cover_1796101450417.jpg',
+    coverImage: '/images/project_balebanjar_cover_1796101450417.jpg',
     metrics: [
       { label: 'Webhook Integrity', value: 'Signature Verified' },
       { label: 'Broadcasts', value: 'Duplicate-Safe Queue' },
-      { label: 'Scheduler', value: 'Artisan Cron Jobs' },
+      { label: 'Scheduler', value: 'Laravel Scheduler' },
     ],
     caseStudy: {
       problem:
-        'Community dues collection relied on manual transfer screenshots and ad-hoc chat follow-ups, delaying reconciliation and occasionally causing duplicate billing reminders.',
+        'Neighborhood dues collection relied on manual transfer screenshots and ad-hoc chat follow-ups, delaying reconciliation and occasionally causing duplicate billing reminders.',
       architecture: [
         'Dedicated payment gateway integration layer managing virtual accounts, invoice lifecycles, and retry-safe timeouts.',
-        'Cryptographically verified real-time webhook handler backed by idempotency keys to guarantee single-credit ledger reconciliation.',
+        'Cryptographically verified real-time payment webhook handler backed by idempotency keys for single-credit MySQL ledger reconciliation.',
         'Duplicate-safe queued mass billing broadcast dispatcher with per-invoice dispatch locks.',
-        'Automated Laravel Artisan cron scheduler firing tiered pre-due and overdue payment reminders.',
+        'Automated Laravel Scheduler jobs firing tiered pre-due and overdue payment reminders.',
       ],
       reliabilityQa: [
         'Simulated webhook replay, out-of-order callback, and tampered-signature tests confirming strict ledger integrity.',
@@ -211,34 +234,35 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'akasia-credit',
-    title: 'Akasia Credit Dashboard — QA & User Manuals',
-    subtitle: 'Structured UAT execution, negative verification testing & multi-role documentation',
-    categories: ['Data'],
-    badges: ['Data & QA'],
-    stack: ['UAT', 'Negative Testing', 'Power BI'],
+    id: 'akasia',
+    title: 'Akasia: Credit & Loan Application QA & Dashboard',
+    subtitle: 'Structured UAT documentation, API testing & verification test scenarios',
+    featured: true,
+    categories: ['Data', 'QA'],
+    badges: ['Data', 'QA'],
+    stack: ['UAT Documentation', 'API Testing', 'Test Scenarios'],
     summary:
-      'Structured User Acceptance Testing (UAT), negative testing across verification flows, and multi-role system user documentation.',
-    architectureLine: 'Requirement traceability matrix + SQL-to-BI KPI audits',
+      'Structured User Acceptance Testing (UAT), API & negative-path verification across credit workflows, and multi-role operational test scenarios.',
+    architectureLine: 'UAT traceability matrix + API contract & boundary checks',
     reliabilityLine: 'Caught critical verification edge cases before launch',
-    year: '2025',
-    role: 'QA & Business Information Systems Analyst',
+    year: '2026',
+    role: 'QA & System Validation',
     ndaProtected: true,
     confidentialityTag: 'NDA Protected • Architecture View',
-    coverImage: '/src/assets/images/project_akasia_cover_1796101450416.jpg',
+    coverImage: '/images/project_akasia_cover_1796101450416.jpg',
     metrics: [
-      { label: 'Testing Scope', value: 'UAT + Negative Flows' },
-      { label: 'KPI Audit', value: 'SQL ↔ Dashboard' },
-      { label: 'Documentation', value: 'Multi-Role Manuals' },
+      { label: 'Testing Scope', value: 'UAT + API Scenarios' },
+      { label: 'Validation', value: 'Negative Edge Cases' },
+      { label: 'Documentation', value: 'Multi-Role UAT' },
     ],
     caseStudy: {
       problem:
-        'Prior to enterprise rollout, the credit verification dashboard required thorough validation across analyst, supervisor, and auditor roles alongside clear operational documentation.',
+        'Prior to enterprise rollout, the credit and loan application dashboard required thorough validation across analyst, supervisor, and auditor roles alongside clear UAT sign-off documentation.',
       architecture: [
-        'Constructed a requirements traceability matrix mapping credit approval rules and KPI metrics to concrete UAT scenarios.',
-        'Authored negative-testing scripts targeting boundary loan limits, incomplete KYC uploads, and unauthorized role escalations.',
-        'Audited dashboard KPI aggregations directly against source SQL tables to verify executive reporting accuracy.',
-        'Produced illustrated multi-role system user manuals tailored for Credit Analysts, Branch Supervisors, and Compliance Auditors.',
+        'Constructed a requirements traceability matrix mapping credit approval rules and dashboard KPIs to concrete UAT scenarios.',
+        'Authored negative-testing and boundary scripts covering loan limits, incomplete KYC uploads, and unauthorized role escalations.',
+        'Executed API testing across credit verification endpoints to verify payload schemas, status codes, and calculation accuracy.',
+        'Produced structured multi-role UAT documentation and verification guides for Credit Analysts, Branch Supervisors, and Auditors.',
       ],
       reliabilityQa: [
         'Executed multi-cycle UAT sign-off checklists logging reproducible defects with payload traces and regression verification.',
@@ -246,10 +270,163 @@ export const ENGINEERING_PROJECTS: ProjectItem[] = [
         'Conducted role-based walkthrough sessions confirming unambiguous production SOP handoffs.',
       ],
       outcome:
-        'Caught high-impact verification edge cases ahead of launch and delivered role-specific documentation that accelerated onboarding.',
+        'Caught high-impact verification edge cases ahead of launch and delivered structured UAT documentation that accelerated rollout.',
+    },
+  },
+  {
+    id: 'sistem-akreditasi',
+    title: 'Sistem Akreditasi JTI Polinema',
+    subtitle: 'Academic accreditation data management, REST endpoints & MVC document workflow',
+    featured: false,
+    githubUrl: 'https://github.com/margaretanp/pbl-akreditasi',
+    categories: ['Backend'],
+    badges: ['Backend'],
+    stack: ['Laravel 10', 'PHP', 'MySQL', 'Postman', 'MVC'],
+    summary:
+      'Backend architecture for JTI Polinema accreditation workflows, organizing department evidence submissions, criteria validation, and structured MySQL schemas.',
+    architectureLine: 'Laravel 10 MVC controllers + normalized MySQL schema + Postman suite',
+    reliabilityLine: 'Verified endpoint contracts and role-based evidence access',
+    year: '2025',
+    role: 'Backend Developer',
+    ndaProtected: false,
+    confidentialityTag: 'Academic Project • Open Source',
+    metrics: [
+      { label: 'Architecture', value: 'Laravel 10 MVC' },
+      { label: 'API Testing', value: 'Postman Collections' },
+      { label: 'Database', value: 'Normalized MySQL' },
+    ],
+    caseStudy: {
+      problem:
+        'Department accreditation preparation involved fragmented spreadsheets and manual evidence tracking across multiple criteria teams, making completeness audits time-consuming.',
+      architecture: [
+        'Built clean Laravel 10 MVC controllers, form request validators, and service layers in PHP.',
+        'Designed normalized MySQL tables linking accreditation criteria, faculty evidence uploads, and review statuses.',
+        'Documented and tested backend endpoints using structured Postman collections for team integration.',
+      ],
+      reliabilityQa: [
+        'Validated role-scoped access controls between administrators, reviewers, and faculty contributors.',
+        'Tested file upload limits, status transitions, and invalid payload responses in Postman.',
+      ],
+      outcome:
+        'Delivered a centralized accreditation backend that streamlined criteria evidence tracking and departmental review.',
+    },
+  },
+  {
+    id: 'plantscan-ai',
+    title: 'PlantScan AI: Plant Disease Detection Research',
+    subtitle: 'System analysis, UML/ERD modeling & authentication backend architecture',
+    featured: false,
+    categories: ['Backend', 'Data'],
+    badges: ['Backend', 'Data'],
+    stack: ['UML & ERD', 'System Architecture', 'Backend Auth'],
+    summary:
+      'System analysis and backend authentication design for a plant disease detection research platform, establishing clear data models and API auth flows.',
+    architectureLine: 'UML use-case/sequence specs + ERD schema + token auth backend',
+    reliabilityLine: 'Consistent data modeling and secure authentication boundaries',
+    year: '2025 – 2026',
+    role: 'System Analyst & Backend Auth',
+    ndaProtected: false,
+    confidentialityTag: 'Research Platform • Architecture',
+    metrics: [
+      { label: 'Modeling', value: 'UML & ERD' },
+      { label: 'Auth Layer', value: 'Token & Role Guard' },
+      { label: 'Timeline', value: '2025 – 2026' },
+    ],
+    caseStudy: {
+      problem:
+        'Research collaboration between mobile/web clients and AI inference services required unambiguous system specifications, entity relationships, and secure user authentication.',
+      architecture: [
+        'Authored comprehensive UML diagrams (use-case, activity, sequence) and normalized Entity-Relationship Diagrams (ERD).',
+        'Designed system architecture separating client image capture, backend authentication/session management, and inference storage.',
+        'Implemented secure backend authentication flows with validation and protected history endpoints.',
+      ],
+      reliabilityQa: [
+        'Reviewed ERD foreign-key integrity and edge cases for anonymous vs. authenticated scan histories.',
+        'Tested token expiration, invalid credential handling, and role-guard middleware.',
+      ],
+      outcome:
+        'Established a well-documented system blueprint and reliable authentication foundation for the research team.',
+    },
+  },
+  {
+    id: 'smart-queue-polinema',
+    title: 'Aplikasi Antrean Poliklinik (Smart Queue Polinema)',
+    subtitle: 'End-to-end QA testing, Firebase sync checks & patient queue flowcharts',
+    featured: false,
+    githubUrl: 'https://github.com/JohnatanDavid/smart-queue-polinema',
+    categories: ['Frontend', 'QA'],
+    badges: ['Frontend', 'QA'],
+    stack: ['Flutter', 'Firebase', 'E2E & API Testing', 'Flowchart'],
+    summary:
+      'Comprehensive QA validation, flowchart modeling, and E2E/API testing for Polinema campus clinic queue management built with Flutter and Firebase.',
+    architectureLine: 'User flowcharts + E2E queue state tests + Firebase sync checks',
+    reliabilityLine: 'Verified real-time ticket ordering and edge-case recovery',
+    year: '2025',
+    role: 'Software QA Tester',
+    ndaProtected: false,
+    confidentialityTag: 'Campus Clinic • QA & Mobile',
+    metrics: [
+      { label: 'Test Scope', value: 'E2E & API Testing' },
+      { label: 'Platform', value: 'Flutter + Firebase' },
+      { label: 'Artifacts', value: 'Flowcharts & Bug Logs' },
+    ],
+    caseStudy: {
+      problem:
+        'Campus clinic queuing required strict ordering guarantees and clear patient/staff state transitions across mobile screens backed by real-time Firebase updates.',
+      architecture: [
+        'Mapped patient registration, queue ticket generation, and doctor call flows into detailed operational flowcharts.',
+        'Executed end-to-end (E2E) and API integration tests across Flutter client states and Firebase listeners.',
+        'Compiled structured defect reports and regression verification checklists for sprint fixes.',
+      ],
+      reliabilityQa: [
+        'Tested duplicate queue booking attempts, network drop recovery, and out-of-hours clinic state handling.',
+        'Verified real-time status synchronization between patient mobile views and admin queue controls.',
+      ],
+      outcome:
+        'Improved queue state reliability and eliminated critical booking/sync edge cases prior to release.',
+    },
+  },
+  {
+    id: 'flight-analysis-prestify',
+    title: 'Flight Data Analysis & Prestify',
+    subtitle: 'Interactive Power BI flight analytics, Python/SQL cleaning & Laravel 10 backend',
+    featured: false,
+    githubUrl: 'https://github.com/Lavina-23/Prestify',
+    categories: ['Data', 'Backend'],
+    badges: ['Data', 'Backend'],
+    stack: ['Power BI', 'Python', 'SQL', 'Laravel 10'],
+    summary:
+      'Combined data analytics and web engineering work featuring Python/SQL flight dataset preparation, Power BI dashboards, and Laravel 10 backend modules for Prestify.',
+    architectureLine: 'Python + SQL ETL prep → Power BI KPIs & Laravel 10 backend',
+    reliabilityLine: 'Reconciled dashboard metrics directly against SQL queries',
+    year: '2024 – 2025',
+    role: 'Data Analyst & Backend',
+    ndaProtected: false,
+    confidentialityTag: 'Analytics & Backend • Open Source',
+    metrics: [
+      { label: 'BI & Analytics', value: 'Power BI + Python' },
+      { label: 'Web Backend', value: 'Laravel 10 + SQL' },
+      { label: 'Period', value: '2024 – 2025' },
+    ],
+    caseStudy: {
+      problem:
+        'Raw flight performance records contained missing values and inconsistent categories, while the Prestify web platform required structured SQL-backed Laravel 10 modules.',
+      architecture: [
+        'Cleaned and transformed multi-column flight datasets in Python and SQL to isolate delay patterns and route KPIs.',
+        'Built interactive Power BI executive dashboards enabling drill-downs by carrier, route, and time window.',
+        'Contributed Laravel 10 backend models, migrations, and query logic for the Prestify application.',
+      ],
+      reliabilityQa: [
+        'Cross-checked Power BI DAX aggregations against raw SQL group-by queries to ensure metric consistency.',
+        'Validated Laravel 10 migrations, relationships, and controller validation rules.',
+      ],
+      outcome:
+        'Delivered actionable flight performance insights in Power BI alongside clean, maintainable Laravel 10 backend code.',
     },
   },
 ];
+
+export const ENGINEERING_PROJECTS = PROJECTS;
 
 export interface MusicTrack {
   id: string;
@@ -366,19 +543,19 @@ export interface CommunityItem {
 export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
   {
     id: 'itdec-humas',
-    role: 'Public Relations & Partnerships (Sie Humas)',
+    role: 'Public Relations & Partnerships',
     organization: 'ITDEC Polinema',
     period: '2025',
     description:
-      'Mengoordinasikan sponsorship outreach dan komunikasi mitra eksternal untuk acara Onboarding ITDEC 2025.',
+      'Coordinated sponsorship outreach and external partner communications for Onboarding ITDEC 2025.',
   },
   {
     id: 'ukm-polinema',
-    role: 'Divisi Rumah Tangga',
+    role: 'Internal Operations & Logistics',
     organization: 'UKM Politeknik Negeri Malang',
     period: '2024 – 2026',
     description:
-      'Mengelola operasional internal, logistik perlengkapan, dan kelancaran kegiatan organisasi selama dua periode kepengurusan.',
+      'Managed internal operations, equipment logistics, and event execution across two organizational terms.',
   },
   {
     id: 'halloween-popup',
@@ -386,7 +563,7 @@ export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
     organization: 'Coffee Shop Halloween Pop-Up',
     period: 'Oct 2026',
     description:
-      'Merancang konsep promosi gimmick acara serta tata letak visual kampanye publikasi untuk meningkatkan interaksi pengunjung.',
+      'Designed promotional event gimmicks and visual campaign layouts to boost visitor engagement.',
   },
 ];
 

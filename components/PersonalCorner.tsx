@@ -97,9 +97,13 @@ export function PersonalCorner() {
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    {/* Minimalist album thumbnail with play/pause badge */}
+                    {/* Minimalist album thumbnail / light-gray play slot for vertical alignment */}
                     <span
-                      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${track.coverTone} font-mono text-[11px] font-bold text-white shrink-0 shadow-xs`}
+                      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg font-mono text-[11px] font-bold shrink-0 transition-colors ${
+                        isPlaying
+                          ? `bg-gradient-to-br ${track.coverTone} text-white shadow-xs`
+                          : 'border border-black/[0.08] bg-neutral-200/75 text-neutral-600 dark:border-white/[0.08] dark:bg-zinc-800/80 dark:text-zinc-300'
+                      }`}
                     >
                       {isPlaying ? (
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />

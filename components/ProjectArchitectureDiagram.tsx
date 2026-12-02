@@ -25,14 +25,24 @@ export function ProjectArchitectureDiagram({
     switch (projectId) {
       case 'sweetbrew':
         return <SweetBrewDiagram />;
+      case 'console-netwerk':
       case 'console-netwerk-v2':
         return <ConsoleNetwerkDiagram />;
       case 'bale-banjar':
         return <BaleBanjarDiagram />;
+      case 'akasia':
       case 'akasia-credit':
         return <AkasiaCreditDiagram />;
+      case 'sistem-akreditasi':
+        return <SistemAkreditasiDiagram />;
+      case 'plantscan-ai':
+        return <PlantScanDiagram />;
+      case 'smart-queue-polinema':
+        return <SmartQueueDiagram />;
+      case 'flight-analysis-prestify':
+        return <FlightPrestifyDiagram />;
       default:
-        return <SweetBrewDiagram />;
+        return <SistemAkreditasiDiagram />;
     }
   };
 
@@ -668,6 +678,375 @@ function AkasiaCreditDiagram() {
         className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[7.5px] font-semibold"
       >
         3 ROLE MANUALS READY
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 5. Sistem Akreditasi JTI Polinema: Laravel 10 MVC Pipeline + MySQL Criteria Vault + Postman Contract Checks
+ */
+function SistemAkreditasiDiagram() {
+  const layers = [
+    { x: 16, title: 'REQUEST', sub: 'REST Endpoint', tag: 'AUTH + ROLE' },
+    { x: 162, title: 'LARAVEL MVC', sub: 'Controller + Val', tag: 'PHP 8.2' },
+    { x: 308, title: 'MYSQL SCHEMA', sub: 'Criteria & Docs', tag: 'NORMALIZED' },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 460 176"
+      fill="none"
+      role="img"
+      aria-label="Sistem Akreditasi JTI Polinema Laravel 10 MVC and MySQL architecture diagram"
+      className="h-full w-full max-w-[460px] text-[#111111] dark:text-[#FAFAFA]"
+    >
+      <line x1="84" y1="62" x2="376" y2="62" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1.6" />
+      <motion.circle
+        cx={84}
+        cy={62}
+        r="3.8"
+        fill="#10B981"
+        initial={{ cx: 84, opacity: 0.3 }}
+        animate={{ cx: [84, 230, 376], opacity: [0.3, 1, 0.3] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {layers.map((layer, idx) => (
+        <g key={layer.title}>
+          <rect
+            x={layer.x}
+            y="22"
+            width="136"
+            height="80"
+            rx="12"
+            className={
+              idx === 1
+                ? 'fill-emerald-500/10 stroke-emerald-500/50 dark:fill-emerald-500/15'
+                : 'fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12'
+            }
+            strokeWidth="1"
+          />
+          <text
+            x={layer.x + 14}
+            y="42"
+            className={
+              idx === 1
+                ? 'fill-emerald-700 dark:fill-emerald-400 font-mono text-[8.5px] font-bold'
+                : 'fill-current font-mono text-[8.5px] font-bold'
+            }
+          >
+            {layer.title}
+          </text>
+          <text x={layer.x + 14} y="58" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[8px]">
+            {layer.sub}
+          </text>
+          <rect
+            x={layer.x + 14}
+            y="72"
+            width="108"
+            height="18"
+            rx="9"
+            className={idx === 1 ? 'fill-emerald-500/20' : 'fill-black/[0.05] dark:fill-white/[0.07]'}
+          />
+          <text
+            x={layer.x + 68}
+            y="84"
+            textAnchor="middle"
+            className={
+              idx === 1
+                ? 'fill-emerald-700 dark:fill-emerald-300 font-mono text-[7px] font-semibold'
+                : 'fill-neutral-600 dark:fill-zinc-300 font-mono text-[7px]'
+            }
+          >
+            {layer.tag}
+          </text>
+        </g>
+      ))}
+
+      <rect
+        x="16"
+        y="120"
+        width="428"
+        height="42"
+        rx="10"
+        className="fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12"
+        strokeWidth="1"
+      />
+      <text x="32" y="138" className="fill-current font-mono text-[8.5px] font-semibold">
+        POSTMAN API CONTRACT SUITE &bull; EVIDENCE AUDIT
+      </text>
+      <text x="32" y="152" className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[7.5px]">
+        200 OK &bull; 422 VALIDATION &bull; 403 ROLE-SCOPED ACCESS VERIFIED
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. PlantScan AI: UML / ERD System Blueprint + Secure Backend Auth Guard
+ */
+function PlantScanDiagram() {
+  return (
+    <svg
+      viewBox="0 0 460 176"
+      fill="none"
+      role="img"
+      aria-label="PlantScan AI UML, ERD, and backend authentication system architecture diagram"
+      className="h-full w-full max-w-[460px] text-[#111111] dark:text-[#FAFAFA]"
+    >
+      {/* Left: UML & ERD Spec Block */}
+      <rect
+        x="12"
+        y="14"
+        width="196"
+        height="148"
+        rx="12"
+        className="fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12"
+        strokeWidth="1"
+      />
+      <text x="26" y="34" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[8px] uppercase">
+        SYSTEM MODELING &bull; UML &amp; ERD
+      </text>
+      {[
+        { y: 46, name: 'USERS_ENTITY', pk: 'PK id_user' },
+        { y: 84, name: 'SCAN_SESSIONS', pk: 'FK user_id' },
+        { y: 122, name: 'DISEASE_DIAGNOSIS', pk: 'FK scan_id' },
+      ].map((entity, idx) => (
+        <g key={entity.name}>
+          <rect
+            x="26"
+            y={entity.y}
+            width="168"
+            height="28"
+            rx="6"
+            className={
+              idx === 1
+                ? 'fill-emerald-500/12 stroke-emerald-500/45'
+                : 'fill-black/[0.03] stroke-black/10 dark:fill-white/[0.04] dark:stroke-white/10'
+            }
+            strokeWidth="1"
+          />
+          <text x="34" y={entity.y + 17} className="fill-current font-mono text-[7.5px] font-semibold">
+            {entity.name}
+          </text>
+          <text
+            x="184"
+            y={entity.y + 17}
+            textAnchor="end"
+            className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[7px]"
+          >
+            {entity.pk}
+          </text>
+        </g>
+      ))}
+
+      {/* Connector */}
+      <line x1="208" y1="88" x2="246" y2="88" stroke="#10B981" strokeWidth="1.5" strokeDasharray="3 3" />
+      <motion.circle
+        cx={208}
+        cy={88}
+        r="3"
+        fill="#10B981"
+        initial={{ cx: 208, opacity: 0.3 }}
+        animate={{ cx: [208, 246], opacity: [0.3, 1, 0.3] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {/* Right: Backend Auth & Inference Gateway */}
+      <rect
+        x="246"
+        y="14"
+        width="202"
+        height="148"
+        rx="12"
+        className="fill-white/95 stroke-emerald-500/35 dark:fill-zinc-900/95 dark:stroke-emerald-400/35"
+        strokeWidth="1"
+      />
+      <text x="262" y="34" className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[8px] font-bold uppercase">
+        BACKEND AUTH &amp; API GATEWAY
+      </text>
+      <rect x="262" y="48" width="170" height="38" rx="8" className="fill-emerald-500/10 stroke-emerald-500/30" strokeWidth="1" />
+      <text x="274" y="65" className="fill-current font-mono text-[8px] font-semibold">
+        TOKEN GUARD &bull; SESSION AUTH
+      </text>
+      <text x="274" y="78" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7px]">
+        Credential Validation &amp; Role Scope
+      </text>
+
+      <rect x="262" y="98" width="170" height="50" rx="8" className="fill-black/[0.03] stroke-black/10 dark:fill-white/[0.04] dark:stroke-white/10" strokeWidth="1" />
+      <text x="274" y="116" className="fill-current font-mono text-[8px] font-semibold">
+        LEAF SCAN HISTORY STORE
+      </text>
+      <text x="274" y="131" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7px]">
+        Protected Routes &bull; Inference Log
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Smart Queue Polinema: Flutter + Firebase Realtime Queue & E2E QA Flowchart
+ */
+function SmartQueueDiagram() {
+  const steps = [
+    { x: 14, label: '01 CHECK-IN', sub: 'Flutter App' },
+    { x: 126, label: '02 TICKET', sub: 'Queue Sync' },
+    { x: 238, label: '03 FIREBASE', sub: 'Live Stream' },
+    { x: 350, label: '04 CLINIC QA', sub: 'E2E Verified' },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 460 176"
+      fill="none"
+      role="img"
+      aria-label="Smart Queue Polinema Flutter, Firebase, and E2E QA flowchart diagram"
+      className="h-full w-full max-w-[460px] text-[#111111] dark:text-[#FAFAFA]"
+    >
+      <line x1="62" y1="62" x2="398" y2="62" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1.5" />
+      <motion.circle
+        cx={62}
+        cy={62}
+        r="3.5"
+        fill="#10B981"
+        initial={{ cx: 62, opacity: 0.25 }}
+        animate={{ cx: [62, 174, 286, 398], opacity: [0.25, 1, 1, 0.25] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      {steps.map((step, idx) => (
+        <g key={step.label}>
+          <rect
+            x={step.x}
+            y="24"
+            width="96"
+            height="76"
+            rx="11"
+            className={
+              idx === 3
+                ? 'fill-emerald-500/10 stroke-emerald-500/50 dark:fill-emerald-500/15'
+                : 'fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12'
+            }
+            strokeWidth="1"
+          />
+          <text
+            x={step.x + 12}
+            y="45"
+            className={
+              idx === 3
+                ? 'fill-emerald-700 dark:fill-emerald-400 font-mono text-[8px] font-bold'
+                : 'fill-current font-mono text-[8px] font-bold'
+            }
+          >
+            {step.label}
+          </text>
+          <text x={step.x + 12} y="62" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7.5px]">
+            {step.sub}
+          </text>
+          <rect x={step.x + 12} y="76" width="72" height="12" rx="6" className="fill-emerald-500/15" />
+          <text x={step.x + 48} y="85" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300 font-mono text-[6.5px] font-semibold">
+            PASS
+          </text>
+        </g>
+      ))}
+
+      <rect
+        x="14"
+        y="118"
+        width="432"
+        height="42"
+        rx="10"
+        className="fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12"
+        strokeWidth="1"
+      />
+      <text x="30" y="136" className="fill-current font-mono text-[8.5px] font-semibold">
+        FLOWCHART &bull; E2E QUEUE ORDERING &amp; API REGRESSION
+      </text>
+      <text x="30" y="150" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7.5px]">
+        Duplicate Booking Guard &bull; Offline Recovery &bull; Real-Time Listener Sync
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Flight Data Analysis & Prestify: Python/SQL ETL -> Power BI Analytics & Laravel 10 Backend
+ */
+function FlightPrestifyDiagram() {
+  const bars = [44, 72, 58, 92, 66, 84];
+  return (
+    <svg
+      viewBox="0 0 460 176"
+      fill="none"
+      role="img"
+      aria-label="Flight Data Analysis and Prestify Power BI, Python, SQL, and Laravel 10 diagram"
+      className="h-full w-full max-w-[460px] text-[#111111] dark:text-[#FAFAFA]"
+    >
+      {/* Left: Power BI Flight Analytics */}
+      <rect
+        x="12"
+        y="14"
+        width="236"
+        height="148"
+        rx="12"
+        className="fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12"
+        strokeWidth="1"
+      />
+      <text x="26" y="33" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[8px] uppercase">
+        POWER BI &bull; FLIGHT DELAY KPI
+      </text>
+      <line x1="26" y1="134" x2="234" y2="134" stroke="currentColor" strokeOpacity="0.14" />
+      {bars.map((height, idx) => {
+        const x = 34 + idx * 32;
+        const y = 134 - height * 0.85;
+        return (
+          <motion.rect
+            key={idx}
+            x={x}
+            y={y}
+            width="20"
+            height={height * 0.85}
+            rx="4"
+            className={idx === 3 || idx === 5 ? 'fill-emerald-500' : 'fill-black/15 dark:fill-white/20'}
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 0.6, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: `${x + 10}px 134px` }}
+          />
+        );
+      })}
+      <text x="26" y="150" className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[7.5px] font-semibold">
+        PYTHON + SQL CLEANED &bull; 100% KPI AUDIT
+      </text>
+
+      {/* Right: Laravel 10 Prestify Backend */}
+      <rect
+        x="262"
+        y="14"
+        width="186"
+        height="148"
+        rx="12"
+        className="fill-white/95 stroke-black/10 dark:fill-zinc-900/95 dark:stroke-white/12"
+        strokeWidth="1"
+      />
+      <text x="276" y="33" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[8px] uppercase">
+        PRESTIFY &bull; LARAVEL 10
+      </text>
+      <rect x="276" y="48" width="158" height="44" rx="8" className="fill-emerald-500/12 stroke-emerald-500/40" strokeWidth="1" />
+      <text x="288" y="67" className="fill-emerald-700 dark:fill-emerald-400 font-mono text-[8px] font-bold">
+        ELOQUENT + SQL
+      </text>
+      <text x="288" y="81" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7px]">
+        Models &bull; Migrations &bull; Queries
+      </text>
+
+      <rect x="276" y="102" width="158" height="44" rx="8" className="fill-black/[0.03] stroke-black/10 dark:fill-white/[0.04] dark:stroke-white/10" strokeWidth="1" />
+      <text x="288" y="121" className="fill-current font-mono text-[8px] font-semibold">
+        VALIDATION &amp; ROUTES
+      </text>
+      <text x="288" y="135" className="fill-neutral-500 dark:fill-zinc-400 font-mono text-[7px]">
+        Structured Web Controllers
       </text>
     </svg>
   );

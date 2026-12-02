@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { ExternalLink, FileText, X } from 'lucide-react';
+import { ArrowUpRight, FileText, X } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
 import { CV_IFRAME_HTML, resolveGoogleDrivePreviewUrl } from '../utils/samplePdf';
 
@@ -65,8 +65,8 @@ export function DocumentViewerModal({ isOpen, onClose }: DocumentViewerModalProp
               rel="noopener noreferrer"
               className="inline-flex h-8 items-center gap-1.5 rounded-full bg-slate-900 px-3.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white transition-colors whitespace-nowrap"
             >
-              <span>Open on Google Drive ↗</span>
-              <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
+              <span>Open on Google Drive</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
             <button
               type="button"

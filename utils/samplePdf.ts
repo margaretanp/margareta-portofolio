@@ -313,8 +313,8 @@ export const CV_IFRAME_HTML = `<!doctype html>
       </div>
       <div class="meta">
         Malang, Indonesia<br/>
-        +62 812-3456-7890<br/>
-        margareta@example.com
+        margaretanp1911@gmail.com<br/>
+        github.com/margaretanp
       </div>
     </div>
 
@@ -381,6 +381,13 @@ export const CV_IFRAME_HTML = `<!doctype html>
         <span class="pill">Power BI</span>
         <span class="pill">UAT &amp; Negative Testing</span>
       </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Certifications &amp; Credentials</div>
+      <p class="summary">
+        <strong>Associate Data Scientist</strong> &mdash; Digital Talent Scholarship (Komdigi) &middot; Credential ID: 193106171160-30
+      </p>
     </div>
 
     <div class="footer-note">

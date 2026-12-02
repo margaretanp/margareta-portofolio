@@ -5,7 +5,6 @@ import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 
 import {
   ArrowUpRight,
   Camera,
-  ExternalLink,
   FileText,
   Github,
   Instagram,
@@ -16,11 +15,10 @@ import { PROFILE_INFO, PROFILE_PHOTO_DEFAULT } from '../data/portfolioData';
 import { FRAMER_SPRING, HeroStarBadge } from './MotionPrimitives';
 
 interface HeroSectionProps {
-  onCopyWhatsapp: () => void;
   onNotify: (message: string) => void;
 }
 
-export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
+export function HeroSection({ onNotify }: HeroSectionProps) {
   const [photoSrc, setPhotoSrc] = useState<string>(PROFILE_PHOTO_DEFAULT);
   const [imgFailed, setImgFailed] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -244,13 +242,6 @@ export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
           <p className="text-base leading-relaxed text-neutral-700 dark:text-zinc-300">
             {PROFILE_INFO.intro}
           </p>
-          <div className="pt-1 inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-wide text-neutral-600 dark:text-zinc-400">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>{PROFILE_INFO.availability}</span>
-          </div>
         </div>
 
         {/* Center Column: Clean invisible target dock for the 3D-Flipped Color Portrait Card on Desktop */}
@@ -263,7 +254,7 @@ export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
           />
         </div>
 
-        {/* Right Column: Engineering Focus Summary + Get Started ↗ + Direct Icon Pills */}
+        {/* Right Column: Engineering Focus Summary + Let's Talk ↗ + Direct Icon Pills */}
         <div className="lg:col-span-4 space-y-5 text-left">
           <p className="text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-zinc-400">
             {PROFILE_INFO.heroRightSummary}
@@ -274,7 +265,7 @@ export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
               href="#contact"
               className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-sm font-semibold text-white hover:bg-neutral-800 dark:bg-[#FAFAFA] dark:text-[#0A0A0B] dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             >
-              <span>Get Started</span>
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
@@ -285,8 +276,8 @@ export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white/80 px-3.5 text-xs font-medium text-[#111111] hover:border-black/25 dark:border-white/[0.12] dark:bg-zinc-900/75 dark:text-[#FAFAFA] dark:hover:border-white/25 backdrop-blur-md transition-colors whitespace-nowrap shrink-0"
             >
               <FileText className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              <span>CV (Google Drive)</span>
-              <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+              <span>Resume</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
             </a>
 
             <a
@@ -322,17 +313,17 @@ export function HeroSection({ onCopyWhatsapp, onNotify }: HeroSectionProps) {
               <span>Instagram</span>
             </a>
 
-            <button
-              type="button"
-              onClick={onCopyWhatsapp}
-              aria-label="Copy WhatsApp number +62 812-3456-7890"
+            <a
+              href={PROFILE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white/80 px-3.5 text-xs font-medium text-[#111111] hover:border-emerald-600/45 hover:text-emerald-700 dark:border-white/[0.12] dark:bg-zinc-900/75 dark:text-[#FAFAFA] dark:hover:border-emerald-400/45 dark:hover:text-emerald-300 backdrop-blur-md transition-colors whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              <span className="font-mono text-[11.5px] tabular-nums">
-                WhatsApp ({PROFILE_INFO.whatsappDisplay})
-              </span>
-            </button>
+              <span>WhatsApp</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
