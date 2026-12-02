@@ -1,15 +1,32 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Pause, Play } from 'lucide-react';
+import { ArrowUpRight, Music2, Pause, Play } from 'lucide-react';
 import {
   COMMUNITY_ACTIVITIES,
   MUSIC_TRACKS,
   READING_SHELF,
   SERIES_WATCHLIST,
+  type MusicTrack,
 } from '../data/portfolioData';
 import { BlurReveal, FRAMER_SPRING, useReliableInView } from './MotionPrimitives';
+
+interface AppleMusicMeta {
+  artworkUrl: string | null;
+  previewUrl: string | null;
+  trackViewUrl: string | null;
+  collectionName: string | null;
+  trackTimeMillis: number | null;
+}
+
+function formatDurationMs(ms: number | null | undefined, fallback: string): string {
+  if (!ms || !Number.isFinite(ms)) return fallback;
+  const totalSeconds = Math.round(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24, filter: 'blur(8px)', scale: 0.97 },
@@ -23,14 +40,125 @@ const cardVariants = {
 };
 
 export function PersonalCorner() {
-  const [activeTrackId, setActiveTrackId] = useState<string | null>('my-tears-ricochet');
+  const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
+  const [loadingTrackId, setLoadingTrackId] = useState<string | null>(null);
+  const [audioUnavailableId, setAudioUnavailableId] = useState<string | null>(null);
+  const [trackMeta, setTrackMeta] = useState<Record<string, AppleMusicMeta>>({});
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const shelfRef = useRef<HTMLDivElement | null>(null);
   const shelfVisible = useReliableInView(shelfRef);
   const communityRef = useRef<HTMLDivElement | null>(null);
   const communityVisible = useReliableInView(communityRef);
 
-  const handleToggleTrack = (trackId: string) => {
-    setActiveTrackId((current) => (current === trackId ? null : trackId));
+  const fetchTrackMeta = async (track: MusicTrack, signal?: AbortSignal): Promise<AppleMusicMeta | null> => {
+    try {
+      const res = await fetch(
+        `/api/apple-music?term=${encodeURIComponent(track.searchQuery)}`,
+        { signal }
+      );
+      if (!res.ok) return null;
+      const data = (await res.json()) as AppleMusicMeta;
+      if (!data.previewUrl && !signal?.aborted) {
+        const retryRes = await fetch(
+          `/api/apple-music?term=${encodeURIComponent(track.searchQuery)}&_r=1`,
+          { signal }
+        );
+        if (retryRes.ok) {
+          return (await retryRes.json()) as AppleMusicMeta;
+        }
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    Promise.all(
+      MUSIC_TRACKS.map(async (track) => {
+        const data = await fetchTrackMeta(track, controller.signal);
+        return data ? ([track.id, data] as const) : null;
+      })
+    ).then((entries) => {
+      if (controller.signal.aborted) return;
+      const nextMeta: Record<string, AppleMusicMeta> = {};
+      for (const entry of entries) {
+        if (entry) {
+          nextMeta[entry[0]] = entry[1];
+        }
+      }
+      setTrackMeta(nextMeta);
+    });
+
+    return () => {
+      controller.abort();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = '';
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const stopCurrentAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  };
+
+  const playPreviewUrl = (trackId: string, previewUrl: string) => {
+    const audio = new Audio(previewUrl);
+    audio.volume = 0.85;
+    audio.onended = () => {
+      setActiveTrackId((current) => (current === trackId ? null : current));
+    };
+    audio.onerror = () => {
+      setActiveTrackId((current) => (current === trackId ? null : current));
+      setAudioUnavailableId(trackId);
+    };
+    audioRef.current = audio;
+
+    setAudioUnavailableId(null);
+    setActiveTrackId(trackId);
+    audio.play().catch(() => {
+      setActiveTrackId((current) => (current === trackId ? null : current));
+      setAudioUnavailableId(trackId);
+    });
+  };
+
+  const handleToggleTrack = async (track: MusicTrack) => {
+    if (activeTrackId === track.id) {
+      stopCurrentAudio();
+      setActiveTrackId(null);
+      return;
+    }
+
+    stopCurrentAudio();
+
+    const existingUrl = trackMeta[track.id]?.previewUrl;
+    if (existingUrl) {
+      playPreviewUrl(track.id, existingUrl);
+      return;
+    }
+
+    // On-demand fetch if preview wasn't loaded yet or returned null on initial fetch
+    setLoadingTrackId(track.id);
+    const freshMeta = await fetchTrackMeta(track);
+    setLoadingTrackId((current) => (current === track.id ? null : current));
+
+    if (freshMeta) {
+      setTrackMeta((prev) => ({ ...prev, [track.id]: freshMeta }));
+    }
+
+    if (freshMeta?.previewUrl) {
+      playPreviewUrl(track.id, freshMeta.previewUrl);
+    } else {
+      setActiveTrackId(null);
+      setAudioUnavailableId(track.id);
+    }
   };
 
   return (
@@ -80,48 +208,84 @@ export function PersonalCorner() {
           <div className="space-y-2.5">
             {MUSIC_TRACKS.map((track) => {
               const isPlaying = activeTrackId === track.id;
+              const isLoading = loadingTrackId === track.id;
+              const isUnavailable = audioUnavailableId === track.id;
+              const meta = trackMeta[track.id];
+              const artworkUrl = meta?.artworkUrl ?? null;
+              const appleLink = meta?.trackViewUrl || track.appleMusicUrl;
+              const subtitleAlbum = isUnavailable
+                ? 'Preview unavailable — open Apple Music ↗'
+                : meta?.collectionName || track.album;
+              const displayDuration = isLoading
+                ? '...'
+                : formatDurationMs(meta?.trackTimeMillis, track.duration);
+
               return (
-                <motion.button
+                <motion.div
                   key={track.id}
-                  type="button"
                   whileHover={{ x: 2 }}
-                  whileTap={{ scale: 0.985 }}
                   transition={{ type: 'spring', ...FRAMER_SPRING }}
-                  onClick={() => handleToggleTrack(track.id)}
-                  aria-pressed={isPlaying}
-                  aria-label={`${isPlaying ? 'Pause' : 'Play'} ${track.title} by ${track.artist}`}
-                  className={`w-full text-left flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                  onClick={() => handleToggleTrack(track)}
+                  className={`group w-full text-left flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 transition-colors cursor-pointer ${
                     isPlaying
                       ? 'border-emerald-500/35 bg-emerald-500/[0.07] dark:border-emerald-400/30 dark:bg-emerald-500/10'
                       : 'border-black/[0.06] bg-neutral-50/75 hover:border-black/15 dark:border-white/[0.07] dark:bg-zinc-950/50 dark:hover:border-white/15'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {/* Minimalist album thumbnail / light-gray play slot for vertical alignment */}
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleToggleTrack(track);
+                    }}
+                    aria-pressed={isPlaying}
+                    aria-label={`${isPlaying ? 'Pause' : 'Play'} ${track.title} by ${track.artist}`}
+                    className="flex flex-1 items-center gap-3 min-w-0 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                  >
+                    {/* Official Apple Music Album Cover Thumbnail + Play/Pause Overlay */}
                     <span
-                      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg font-mono text-[11px] font-bold shrink-0 transition-colors ${
+                      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden shrink-0 border transition-colors ${
                         isPlaying
-                          ? `bg-gradient-to-br ${track.coverTone} text-white shadow-xs`
-                          : 'border border-black/[0.08] bg-neutral-200/75 text-neutral-600 dark:border-white/[0.08] dark:bg-zinc-800/80 dark:text-zinc-300'
+                          ? 'border-emerald-500/40 shadow-xs'
+                          : 'border-black/[0.08] bg-neutral-200/75 text-neutral-600 dark:border-white/[0.08] dark:bg-zinc-800/80 dark:text-zinc-300'
                       }`}
                     >
-                      {isPlaying ? (
-                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      {artworkUrl ? (
+                        <img
+                          src={artworkUrl}
+                          alt={`${track.title} album artwork`}
+                          className="h-full w-full object-cover"
+                        />
                       ) : (
-                        <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+                        <Music2 className="h-4 w-4 opacity-60" aria-hidden="true" />
                       )}
+
+                      <span
+                        className={`absolute inset-0 flex items-center justify-center bg-black/45 text-white transition-opacity ${
+                          isPlaying
+                            ? 'opacity-100'
+                            : 'opacity-0 group-hover:opacity-100'
+                        }`}
+                      >
+                        {isPlaying ? (
+                          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+                        )}
+                      </span>
                     </span>
+
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-[#111111] dark:text-zinc-100">
                         {track.title}
                       </div>
                       <div className="truncate text-xs text-neutral-500 dark:text-zinc-400">
-                        {track.artist} &middot; {track.album}
+                        {track.artist} &middot; {subtitleAlbum}
                       </div>
                     </div>
-                  </div>
+                  </button>
 
-                  <div className="shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     {isPlaying ? (
                       <div
                         data-testid={`equalizer-${track.id}`}
@@ -149,11 +313,23 @@ export function PersonalCorner() {
                       </div>
                     ) : (
                       <span className="font-mono text-[11px] text-neutral-400 dark:text-zinc-500 tabular-nums">
-                        {track.duration}
+                        {displayDuration}
                       </span>
                     )}
+
+                    <a
+                      href={appleLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(event) => event.stopPropagation()}
+                      aria-label={`Open ${track.title} on Apple Music`}
+                      title="Open on Apple Music"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/[0.08] bg-white/80 text-neutral-500 hover:border-black/25 hover:text-[#111111] dark:border-white/[0.1] dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-white/25 dark:hover:text-white transition-colors"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
                   </div>
-                </motion.button>
+                </motion.div>
               );
             })}
           </div>

@@ -40,3 +40,62 @@ html.dark body {
     display: none;
   }
 }
+
+@media (pointer: fine) {
+  html.custom-cat-cursor,
+  html.custom-cat-cursor body,
+  html.custom-cat-cursor *,
+  html.custom-cat-cursor *::before,
+  html.custom-cat-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 0.96);
+  }
+}
+
+@keyframes cat-zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.78);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -12px) scale(1.08);
+  }
+}
+
+@keyframes cat-click-ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+.animate-cat-breathe {
+  animation: cat-breathe 2.6s ease-in-out infinite;
+}
+
+.animate-cat-zzz {
+  animation: cat-zzz-float 2.2s ease-in-out infinite;
+}
+
+.animate-cat-ripple {
+  animation: cat-click-ripple 0.42s ease-out infinite;
+}

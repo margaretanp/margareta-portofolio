@@ -157,7 +157,7 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
                   alt="Monochrome editorial portrait cover of Marga Reta Novia Putri"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover grayscale contrast-125 brightness-[0.78]"
+                  className="h-full w-full object-cover object-top grayscale contrast-125 brightness-[0.78]"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-white">
@@ -189,7 +189,7 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
                   alt="Full-color portrait of Marga Reta Novia Putri"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-neutral-700 dark:text-zinc-200">

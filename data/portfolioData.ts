@@ -1,6 +1,6 @@
 import type { ProjectItem, PortfolioDocument } from '../utils/portfolioLogic';
 
-export const PROFILE_PHOTO_DEFAULT = '/images/profile_marga_reta_1796097685588.jpg';
+export const PROFILE_PHOTO_DEFAULT = '/images/profile_marga_reta_1796097685588.jpeg';
 
 export const PROFILE_INFO = {
   brandMark: 'Reta.',
@@ -436,37 +436,50 @@ export interface MusicTrack {
   duration: string;
   coverTone: string;
   coverInitials: string;
+  searchQuery: string;
+  appleMusicUrl: string;
 }
 
 export const MUSIC_TRACKS: MusicTrack[] = [
   {
-    id: 'my-tears-ricochet',
-    title: 'my tears ricochet',
-    artist: 'Taylor Swift',
-    album: 'folklore',
-    duration: '4:15',
-    coverTone: 'from-zinc-500 to-zinc-700',
-    coverInitials: 'FL',
+    id: 'call-it-fate-call-it-karma',
+    title: 'Call It Fate, Call It Karma',
+    artist: 'The Strokes',
+    album: 'Comedown Machine',
+    duration: '3:24',
+    coverTone: 'from-zinc-600 to-zinc-800',
+    coverInitials: 'TS',
+    searchQuery: 'Call It Fate Call It Karma The Strokes',
+    appleMusicUrl:
+      'https://music.apple.com/id/search?term=Call%20It%20Fate%2C%20Call%20It%20Karma%20The%20Strokes',
   },
   {
-    id: 'letter-to-13',
-    title: 'Letter to My 13 Year Old Self',
-    artist: 'Laufey',
-    album: 'Bewitched',
-    duration: '4:22',
+    id: 'merry-christmas-i-miss-you',
+    title: 'Merry Christmas, I Miss You',
+    artist: 'Alex Crichton',
+    album: 'Single',
+    duration: '2:45',
     coverTone: 'from-indigo-500 to-slate-700',
-    coverInitials: 'BW',
+    coverInitials: 'AC',
+    searchQuery: 'Merry Christmas I Miss You Alex Crichton',
+    appleMusicUrl:
+      'https://music.apple.com/id/search?term=Merry%20Christmas%2C%20I%20Miss%20You%20Alex%20Crichton',
   },
   {
-    id: 'i-know-its-over',
-    title: "I Know It's Over",
-    artist: 'The Smiths',
-    album: 'The Queen Is Dead',
-    duration: '5:49',
-    coverTone: 'from-emerald-700 to-teal-900',
-    coverInitials: 'QD',
+    id: 'happy-feat-mocca',
+    title: 'Happy (feat. Mocca)',
+    artist: 'Aldin',
+    album: 'Single',
+    duration: '3:12',
+    coverTone: 'from-emerald-600 to-teal-800',
+    coverInitials: 'AM',
+    searchQuery: 'Happy Mocca Aldin',
+    appleMusicUrl:
+      'https://music.apple.com/id/search?term=Happy%20feat.%20Mocca%20Aldin',
   },
 ];
+
+export const ON_ROTATION = MUSIC_TRACKS;
 
 export interface BookItem {
   id: string;
