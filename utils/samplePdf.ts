@@ -337,9 +337,9 @@ export const CV_IFRAME_HTML = `<!doctype html>
         <div class="exp-period">Aug 2026 &ndash; Present</div>
       </div>
       <ul>
-        <li>Architected internal operational modules using Laravel 11 &amp; Vue 3, including Kanban pipelines, quotation approvals, and role-based audit logging.</li>
-        <li>Engineered backend billing automation with payment gateway integrations, real-time webhook verification, and scheduled Artisan reminders.</li>
-        <li>Conducted structured User Acceptance Testing (UAT), negative edge-case testing, and authored multi-role technical user manuals.</li>
+        <li>Developed internal operational modules using Laravel &amp; Vue 3, including Kanban pipelines, quotation approvals, document attachment previews, and role-based audit logging.</li>
+        <li>Built backend billing automation with payment gateway integrations, real-time webhook verification, mass email broadcasts, and scheduled Artisan reminders.</li>
+        <li>Conducted structured User Acceptance Testing (UAT), negative edge-case testing, and structured QA documentation across client applications.</li>
       </ul>
     </div>
 

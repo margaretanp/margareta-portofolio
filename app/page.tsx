@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import { CatCompanion } from '../components/CatCompanion';
+import { CommunityModal } from '../components/CommunityModal';
 import { CvDeckSection } from '../components/CvDeckSection';
 import { DocumentViewerModal } from '../components/DocumentViewerModal';
 import { ExperienceSection } from '../components/ExperienceSection';
@@ -13,9 +14,10 @@ import { LetsWorkTogetherSection } from '../components/LetsWorkTogetherSection';
 import { Navbar } from '../components/Navbar';
 import { PersonalCorner } from '../components/PersonalCorner';
 import { RainbowFluidCanvas } from '../components/RainbowFluidCanvas';
-import { ServicesSection } from '../components/ServicesSection';
+import { CapabilitiesSection, StatementSection } from '../components/ServicesSection';
 import { Toast } from '../components/Toast';
 import { WorkAndStackSection } from '../components/WorkAndStackSection';
+import type { CommunityItem } from '../data/portfolioData';
 import type { ProjectItem } from '../utils/portfolioLogic';
 
 export default function Home() {
@@ -23,6 +25,7 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
   const [catEnabled, setCatEnabled] = useState<boolean>(true);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedCommunity, setSelectedCommunity] = useState<CommunityItem | null>(null);
   const [isCvPreviewOpen, setIsCvPreviewOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -64,11 +67,12 @@ export default function Home() {
 
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 pb-8 space-y-20 sm:space-y-24">
             <HeroSection onNotify={showToast} />
+            <StatementSection />
             <ExperienceSection />
-            <ServicesSection />
+            <CapabilitiesSection />
             <WorkAndStackSection onSelectProject={setSelectedProject} />
             <CvDeckSection onPreviewCv={() => setIsCvPreviewOpen(true)} />
-            <PersonalCorner />
+            <PersonalCorner onSelectCommunity={setSelectedCommunity} />
             <LetsWorkTogetherSection onNotify={showToast} />
           </main>
 
@@ -76,6 +80,10 @@ export default function Home() {
         </div>
 
         <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <CommunityModal
+          activity={selectedCommunity}
+          onClose={() => setSelectedCommunity(null)}
+        />
         <DocumentViewerModal isOpen={isCvPreviewOpen} onClose={() => setIsCvPreviewOpen(false)} />
         <Toast message={toastMessage} />
       </div>

@@ -99,3 +99,29 @@ html.dark body {
 .animate-cat-ripple {
   animation: cat-click-ripple 0.42s ease-out infinite;
 }
+
+@keyframes waiting-cat-tail {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes waiting-cat-blink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-waiting-tail {
+  animation: waiting-cat-tail 2.4s ease-in-out infinite;
+}
+
+.animate-waiting-blink {
+  animation: waiting-cat-blink 5.2s ease-in-out infinite;
+}

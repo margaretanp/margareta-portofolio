@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from 'lucide-rea
 import { COLLABORATION_SCOPES, PROFILE_INFO } from '../data/portfolioData';
 import { buildContactActionPayload, type ContactChannel } from '../utils/portfolioLogic';
 import { BlurReveal, FRAMER_SPRING } from './MotionPrimitives';
+import { WaitingCat } from './WaitingCat';
 
 interface LetsWorkTogetherSectionProps {
   onNotify: (message: string) => void;
@@ -18,6 +19,7 @@ export function LetsWorkTogetherSection({
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [isMessageFocused, setIsMessageFocused] = useState(false);
   const [channel, setChannel] = useState<ContactChannel>('whatsapp');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [lastDispatched, setLastDispatched] = useState<{
@@ -100,8 +102,8 @@ export function LetsWorkTogetherSection({
           </div>
 
           <p className="text-base leading-relaxed text-neutral-600 dark:text-zinc-400 max-w-md">
-            Have a project, role, or collaboration in mind? Pick a topic, share a quick brief, and
-            send it straight to my WhatsApp or Email.
+            Whether you have a project, role, or collaboration in mind, feel free to reach out. Pick
+            a topic, share a quick brief, and send it straight to my WhatsApp or Email.
           </p>
 
           {/* Direct Email & WhatsApp quick-copy links */}
@@ -231,18 +233,25 @@ export function LetsWorkTogetherSection({
               >
                 Message / Brief
               </label>
-              <textarea
-                ref={messageTextareaRef}
-                id="contact-message"
-                rows={4}
-                value={message}
-                onChange={(event) => {
-                  setMessage(event.target.value);
-                  if (validationError) setValidationError(null);
-                }}
-                placeholder="Tell me about the system, timeline, or role you have in mind..."
-                className="w-full rounded-xl border border-black/[0.1] bg-white/90 px-3.5 py-3 text-sm text-[#111111] placeholder:text-neutral-400 focus:border-[#111111] focus:outline-none dark:border-white/[0.12] dark:bg-zinc-950/75 dark:text-[#FAFAFA] dark:placeholder:text-zinc-500 dark:focus:border-zinc-300 transition-colors resize-y"
-              />
+              <div className="relative">
+                <div className="pointer-events-none absolute -top-[35px] right-4 z-10">
+                  <WaitingCat isFocused={isMessageFocused} />
+                </div>
+                <textarea
+                  ref={messageTextareaRef}
+                  id="contact-message"
+                  rows={4}
+                  value={message}
+                  onFocus={() => setIsMessageFocused(true)}
+                  onBlur={() => setIsMessageFocused(false)}
+                  onChange={(event) => {
+                    setMessage(event.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
+                  placeholder="Tell me about the system, timeline, or role you have in mind..."
+                  className="w-full rounded-xl border border-black/[0.1] bg-white/90 px-3.5 py-3 text-sm text-[#111111] placeholder:text-neutral-400 focus:border-[#111111] focus:outline-none dark:border-white/[0.12] dark:bg-zinc-950/75 dark:text-[#FAFAFA] dark:placeholder:text-zinc-500 dark:focus:border-zinc-300 transition-colors resize-y"
+                />
+              </div>
               {validationError && (
                 <p role="alert" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                   {validationError}

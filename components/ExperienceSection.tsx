@@ -22,7 +22,7 @@ export function ExperienceSection() {
           </h2>
         </div>
         <p className="text-sm text-neutral-500 dark:text-zinc-400">
-          Shipping production modules, billing infrastructure, and UAT governance.
+          Shipping production modules, billing infrastructure, and structured QA.
         </p>
       </BlurReveal>
 

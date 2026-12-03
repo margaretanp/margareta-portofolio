@@ -15,7 +15,7 @@ export const PROFILE_INFO = {
   heroRightSummary:
     'Focused on clean API design, data integrity, thorough QA testing, and intuitive interfaces built for real-world operations.',
   statement:
-    'From idea to production. Clean, scalable digital systems built to automate workflows, stay reliable under pressure, and perform in real-world use.',
+  'I build web applications that hold up in daily use — structuring clean databases and backend logic, shaping intuitive interfaces, and testing edge cases before release.',
   footerTagline: 'Building Systems with Clarity.',
   // WhatsApp target URL (nomor tidak ditampilkan terbuka sebagai teks di UI demi privasi)
   whatsappDigits: '6289529518500',
@@ -65,11 +65,11 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Aug 2026 – Dec 2026',
     location: 'Malang, Indonesia',
     highlights: [
-      'Architected internal operational modules using Laravel 11 & Vue 3, including Kanban project pipelines, quotation approval flows, and role-based audit logging.',
-      'Engineered backend billing automation with payment gateway integrations, real-time webhook verification, and scheduled Artisan reminders.',
-      'Conducted structured User Acceptance Testing (UAT), negative edge-case testing, and authored multi-role technical user manuals for client applications.',
+      'Developed internal operational modules using Laravel & Vue 3, including Kanban project pipelines, quotation approval flows, document attachment previews, and role-based audit logging.',
+      'Built backend billing automation with payment gateway integrations, real-time webhook verification, mass email broadcasts, and scheduled Artisan reminders.',
+      'Conducted structured User Acceptance Testing (UAT), negative edge-case testing, and structured QA documentation across multi-role client applications.',
     ],
-    tags: ['Laravel 11', 'Vue 3', 'Webhooks', 'Artisan Cron', 'UAT & QA'],
+    tags: ['Laravel', 'Vue 3', 'Webhooks', 'Artisan Cron', 'Structured QA'],
   },
 ];
 
@@ -160,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     categories: ['Backend', 'Frontend'],
     badges: ['Backend', 'Frontend'],
-    stack: ['Laravel 11', 'Vue.js', 'REST API', 'MySQL'],
+    stack: ['Laravel', 'Vue.js', 'REST API', 'MySQL'],
     summary:
       '5-stage drag-and-drop Kanban pipeline board, legal/project attachment management with inline PDF/image preview, quotation approval workflows, and audit logs.',
     architectureLine: 'Vue.js drag-and-drop Kanban + inline attachment modal + observers',
@@ -182,7 +182,7 @@ export const PROJECTS: ProjectItem[] = [
         'Vue.js 5-stage drag-and-drop Kanban pipeline board with optimistic UI transitions and server-validated stage rules.',
         'Centralized legal/project document manager featuring inline PDF and image modal previews with signed download links.',
         'REST API quotation approval workflow computing line items, tax snapshots, and multi-step sign-offs backed by MySQL.',
-        'Laravel 11 model observers capturing immutable actor, timestamp, and field-level diff audit logs.',
+        'Laravel model observers capturing immutable actor, timestamp, and field-level diff audit logs.',
       ],
       reliabilityQa: [
         'Role-based permission matrix testing verifying approval transitions and confidential attachment visibility.',
@@ -481,38 +481,6 @@ export const MUSIC_TRACKS: MusicTrack[] = [
 
 export const ON_ROTATION = MUSIC_TRACKS;
 
-export interface BookItem {
-  id: string;
-  title: string;
-  author: string;
-  status: 'Reading' | 'Finished';
-  progress: number;
-}
-
-export const READING_SHELF: BookItem[] = [
-  {
-    id: 'clean-architecture',
-    title: 'Clean Architecture',
-    author: 'Robert C. Martin',
-    status: 'Reading',
-    progress: 68,
-  },
-  {
-    id: 'pragmatic-programmer',
-    title: 'The Pragmatic Programmer',
-    author: 'Andrew Hunt & David Thomas',
-    status: 'Finished',
-    progress: 100,
-  },
-  {
-    id: 'atomic-habits',
-    title: 'Atomic Habits',
-    author: 'James Clear',
-    status: 'Finished',
-    progress: 100,
-  },
-];
-
 export interface SeriesItem {
   id: string;
   title: string;
@@ -523,25 +491,25 @@ export interface SeriesItem {
 
 export const SERIES_WATCHLIST: SeriesItem[] = [
   {
-    id: 'severance',
-    title: 'Severance',
-    genre: 'Sci-Fi / Thriller',
-    rating: '9.5/10',
-    note: 'Precision art direction & tense corporate mystery',
+    id: 'bojack-horseman',
+    title: 'BoJack Horseman',
+    genre: 'Animation / Drama',
+    rating: '9.4/10',
+    note: 'Dark comedy & raw character study',
   },
   {
-    id: 'mr-robot',
-    title: 'Mr. Robot',
-    genre: 'Tech / Drama',
-    rating: '9.2/10',
-    note: 'Authentic terminal craft & psychological storytelling',
-  },
-  {
-    id: 'silicon-valley',
-    title: 'Silicon Valley',
-    genre: 'Tech / Comedy',
+    id: 'end-of-the-fucking-world',
+    title: 'The End of the F***ing World',
+    genre: 'Dark Comedy / Drama',
     rating: '9.0/10',
-    note: 'Sharp engineering satire on scaling systems',
+    note: 'Offbeat road-trip drama & indie soundtrack',
+  },
+  {
+    id: 'stranger-things',
+    title: 'Stranger Things',
+    genre: 'Sci-Fi / Mystery',
+    rating: '9.1/10',
+    note: '80s sci-fi mystery & ensemble storytelling',
   },
 ];
 
@@ -551,6 +519,8 @@ export interface CommunityItem {
   organization: string;
   period: string;
   description: string;
+  highlights: string[];
+  tags: string[];
 }
 
 export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
@@ -561,6 +531,12 @@ export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
     period: '2025',
     description:
       'Coordinated sponsorship outreach and external partner communications for Onboarding ITDEC 2025.',
+    highlights: [
+      'Prepared sponsorship proposals, outreach briefs, and partnership benefit tiers for external sponsors.',
+      'Managed formal communication channels, follow-up schedules, and partner coordination ahead of Onboarding ITDEC 2025.',
+      'Collaborated with internal event and publication teams to ensure sponsor deliverables were fulfilled accurately on event day.',
+    ],
+    tags: ['Sponsorship Outreach', 'External Relations', 'Partnership Ops', 'Onboarding ITDEC 2025'],
   },
   {
     id: 'ukm-polinema',
@@ -569,6 +545,12 @@ export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
     period: '2024 – 2026',
     description:
       'Managed internal operations, equipment logistics, and event execution across two organizational terms.',
+    highlights: [
+      'Maintained inventory tracking, venue readiness, and equipment allocation for regular club activities and campus events.',
+      'Coordinated cross-division operational checklists across two consecutive organizational terms (2024–2026).',
+      'Streamlined procurement and post-event logistics handoffs to reduce preparation bottlenecks for committee teams.',
+    ],
+    tags: ['Internal Operations', 'Logistics', 'Inventory Management', 'Event Execution'],
   },
   {
     id: 'halloween-popup',
@@ -577,6 +559,12 @@ export const COMMUNITY_ACTIVITIES: CommunityItem[] = [
     period: 'Oct 2026',
     description:
       'Designed promotional event gimmicks and visual campaign layouts to boost visitor engagement.',
+    highlights: [
+      'Conceptualized themed pop-up visitor gimmicks tailored to drive foot traffic and social sharing.',
+      'Designed cohesive promotional layouts and visual campaign materials aligned with the seasonal coffee shop aesthetic.',
+      'Coordinated rollout timing with on-site staff to keep customer flow smooth during peak pop-up hours.',
+    ],
+    tags: ['Event Concept', 'Visual Promotion', 'Campaign Design', 'Visitor Engagement'],
   },
 ];
 
